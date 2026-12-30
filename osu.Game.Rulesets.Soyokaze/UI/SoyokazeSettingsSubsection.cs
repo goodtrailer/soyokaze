@@ -11,8 +11,6 @@ namespace osu.Game.Rulesets.Soyokaze.UI
 {
     public partial class SoyokazeSettingsSubsection : RulesetSettingsSubsection
     {
-        protected override LocalisableString Header => "soyokaze!";
-
         public SoyokazeSettingsSubsection(Ruleset ruleset)
             : base(ruleset)
         {
