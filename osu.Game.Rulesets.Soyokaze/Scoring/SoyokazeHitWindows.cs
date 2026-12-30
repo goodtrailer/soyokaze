@@ -14,7 +14,13 @@ namespace osu.Game.Rulesets.Soyokaze.Scoring
         public static readonly DifficultyRange MEH_WINDOW_RANGE = new DifficultyRange(200, 150, 115);
         public static readonly DifficultyRange MISS_WINDOW_RANGE = new DifficultyRange(400, 400, 400);
 
-        private Dictionary<HitResult, double> windows = new Dictionary<HitResult, double>();
+        private Dictionary<HitResult, double> windows = new Dictionary<HitResult, double>
+        {
+            { HitResult.Great, GREAT_WINDOW_RANGE.Mid },
+            { HitResult.Ok, OK_WINDOW_RANGE.Mid },
+            { HitResult.Meh, MEH_WINDOW_RANGE.Mid },
+            { HitResult.Miss, MISS_WINDOW_RANGE.Mid },
+        };
 
         public override bool IsHitResultAllowed(HitResult result)
         {
