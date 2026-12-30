@@ -44,36 +44,35 @@ namespace osu.Game.Rulesets.Soyokaze.Skinning.Legacy
                 case SoyokazeSkinComponentLookup soyokazeLookup:
                     string fallbackName = soyokazeLookup.Component.ToString().ToLower();
                     string primaryName = $"{SoyokazeRuleset.SHORT_NAME}/{fallbackName}";
-                    Texture texture = GetTexture(primaryName) ?? GetTexture(fallbackName);
 
                     switch (soyokazeLookup.Component)
                     {
                         case SoyokazeSkinComponents.ApproachCircle:
-                            return new DefaultApproachCircle { Texture = texture };
+                            return new DefaultApproachCircle { UseLegacyLookup = true };
 
                         case SoyokazeSkinComponents.Cursor:
-                            return new DefaultCursor { Texture = texture };
+                            return new DefaultCursor { UseLegacyLookup = true };
 
                         case SoyokazeSkinComponents.HitCircle:
-                            return new DefaultHitCircle { Texture = texture };
+                            return new DefaultHitCircle { UseLegacyLookup = true };
 
                         case SoyokazeSkinComponents.HitCircleOverlay:
-                            return new DefaultHitCircleOverlay { Texture = texture };
+                            return new DefaultHitCircleOverlay { UseLegacyLookup = true };
 
                         case SoyokazeSkinComponents.HoldOverlay:
-                            return new DefaultHoldOverlay { Texture = texture };
+                            return new DefaultHoldOverlay { UseLegacyLookup = true };
 
                         case SoyokazeSkinComponents.HoldOverlayBackground:
-                            return new DefaultHoldOverlayBackground { Texture = texture };
-
-                        case SoyokazeSkinComponents.InputOverlayKey:
-                            return new DefaultInputOverlayKey { Texture = texture };
+                            return new DefaultHoldOverlayBackground { UseLegacyLookup = true };
 
                         case SoyokazeSkinComponents.InputOverlayBackground:
-                            return new DefaultInputOverlayBackground { Texture = texture };
+                            return new DefaultInputOverlayBackground { UseLegacyLookup = true };
+
+                        case SoyokazeSkinComponents.InputOverlayKey:
+                            return new DefaultInputOverlayKey { UseLegacyLookup = true };
 
                         case SoyokazeSkinComponents.KiaiVisualizerSquare:
-                            return new DefaultKiaiVisualizerSquare { Texture = texture };
+                            return new DefaultKiaiVisualizerSquare { UseLegacyLookup = true };
 
                         case SoyokazeSkinComponents.HitCircleText:
                             if (!this.HasFont(LegacyFont.HitCircle))

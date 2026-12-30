@@ -6,12 +6,13 @@ using osu.Framework.Graphics;
 using osu.Framework.Graphics.Containers;
 using osu.Framework.Graphics.Sprites;
 using osu.Framework.Graphics.Textures;
+using osu.Game.Skinning;
 
 namespace osu.Game.Rulesets.Soyokaze.Skinning.Defaults
 {
     public abstract partial class AbstractDefaultComponent : CompositeDrawable
     {
-        public virtual Texture Texture { get; init; }
+        public virtual bool UseLegacyLookup { get; init; } = false;
 
         public AbstractDefaultComponent()
         {
@@ -21,15 +22,25 @@ namespace osu.Game.Rulesets.Soyokaze.Skinning.Defaults
 
         protected abstract SoyokazeSkinComponents Component { get; }
 
+        [Resolved]
+        private ISkinSource skin { get; set; } = null;
+
         [BackgroundDependencyLoader]
         private void load(TextureStore textures)
         {
             string storeName = $"Gameplay/{SoyokazeRuleset.SHORT_NAME}/{Component.ToString().ToLower()}";
+            string prefix = SoyokazeRuleset.SHORT_NAME;
+            string name = Component.ToString().ToLower();
+
+            var texture = UseLegacyLookup
+                ? skin.GetTexture(name) ?? skin.GetTexture($"{prefix}/{name}") ?? textures.Get(storeName)
+                : textures.Get(storeName);
+
             AddInternal(new Sprite
             {
                 Anchor = Anchor.Centre,
                 Origin = Anchor.Centre,
-                Texture = Texture ?? textures.Get(storeName),
+                Texture = texture,
             });
         }
     }
